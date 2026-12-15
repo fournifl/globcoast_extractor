@@ -22,7 +22,11 @@ def open_product(product: str | Path) -> EoProduct:
 
 def read_transects(path: str | Path, target_crs: object) -> gpd.GeoDataFrame:
     """Read line transects and reproject them onto the product grid."""
-    transects = gpd.read_parquet(path) if str(path).endswith(".parquet") else gpd.read_file(path)
+    transects = (
+        gpd.read_parquet(path)
+        if str(path).endswith(".parquet")
+        else gpd.read_file(path)
+    )
     if transects.crs is None:
         raise ValueError("Input transects must declare a CRS")
     if not transects.geometry.type.isin(["LineString", "MultiLineString"]).all():
@@ -48,10 +52,14 @@ def extract_product(
     transects = read_transects(transects_path, product.crs())
     stations = build_stations(transects, step_m)
     if not stations.geometries:
-        return gpd.GeoDataFrame(columns=["geometry"], geometry="geometry", crs=product.crs())
+        return gpd.GeoDataFrame(
+            columns=["geometry"], geometry="geometry", crs=product.crs()
+        )
 
     bounds = gpd.GeoSeries(stations.geometries, crs=product.crs()).total_bounds
-    dataset = product.load([RED, GREEN, BLUE, NIR], window=tuple(bounds), to_reflectance=True)
+    dataset = product.load(
+        [RED, GREEN, BLUE, NIR], window=tuple(bounds), to_reflectance=True
+    )
     arrays = {
         "red": dataset[RED],
         "green": dataset[GREEN],
