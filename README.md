@@ -6,6 +6,24 @@ by [EOReader](https://eoreader.readthedocs.io/), so local products, cloud URIs
 supported by its backends and STAC Item URLs can be used without first
 downloading the full image.
 
+## Cloud credentials
+
+For S3-compatible products, the command loads a `.env` file from the current
+working directory. It supports the standard `AWS_*` names and, for
+compatibility with ShorelinerX, the equivalent `SHORELINERX_AWS_*` names.
+Existing `AWS_*` environment variables take precedence.
+
+```dotenv
+SHORELINERX_AWS_S3_ENDPOINT=eodata.dataspace.copernicus.eu
+SHORELINERX_AWS_DEFAULT_REGION=eu-west-3
+SHORELINERX_AWS_ACCESS_KEY_ID=...
+SHORELINERX_AWS_SECRET_ACCESS_KEY=...
+SHORELINERX_AWS_VIRTUAL_HOSTED_STYLE=FALSE
+```
+
+Keep this file out of version control and rotate credentials if they have been
+shared accidentally.
+
 ## Install
 
 ```bash
