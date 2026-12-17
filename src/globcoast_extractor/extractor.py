@@ -9,11 +9,13 @@ from eoreader.bands import BLUE, GREEN, NIR, RED
 from eoreader.products import Product as EoProduct
 from eoreader.reader import Reader
 
+from globcoast_extractor.environment import configure_environment
 from globcoast_extractor.sampling import build_stations, sample_bands
 
 
 def open_product(product: str | Path) -> EoProduct:
     """Open a local, cloud, or STAC product through EOReader."""
+    configure_environment()
     opened = Reader().open(str(product), remove_tmp=True)
     if opened is None:
         raise ValueError(f"EOReader could not open product: {product}")
